@@ -212,9 +212,9 @@ footer.show { opacity: 1; transform: translateY(0); }
     <h1>Lucas Lara Peyrière</h1>
     <!-- Navigation principale -->
     <nav>
-        <a href="accueil_en.html">Home</a>
-        <a href="competences_en.html">Compétences</a>
-        <a href="projets_en.html" class="active">Projets</a>
+        <a href="home_en.html" class="active">Home</a>
+        <a href="skills_en.html">Skills</a>
+        <a href="projects_en.html">Projects</a>
         <a href="contact_en.html">Contact</a>
     </nav>
     <!-- Boutons thème et langue -->
@@ -312,7 +312,7 @@ window.addEventListener('load', () => {
 const savedLang = localStorage.getItem('lang') || 'fr';
 const page = window.location.pathname.split('/').pop();
 const pages = {
-    accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html', en: 'accueil_en.html' },
+    accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html', en: 'home_en.html' },
     competences: { fr: 'competences_fr.html', es: 'competencias_es.html', en: 'skills_en.html' },
     projets: { fr: 'projets_fr.html', es: 'proyectos_es.html', en: 'projects_en.html' },
     contact: { fr: 'contact_fr.html', es: 'contacto_es.html', en: 'contact_en.html' }

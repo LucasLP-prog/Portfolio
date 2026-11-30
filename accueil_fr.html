@@ -384,50 +384,72 @@ window.addEventListener('load', () => {
 });
 
 // ================= GESTION DES LANGUES =================
-const savedLang = localStorage.getItem('lang') || 'fr';
+
+// ================= GESTION DES LANGUES =================
+
+// Récupération de la page actuelle
 const page = window.location.pathname.split('/').pop();
 
+// Correspondance des pages dans les 3 langues
 const pages = {
-  accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html' },
-  competences: { fr: 'competences_fr.html', es: 'competencias_es.html' },
-  projets: { fr: 'projets_fr.html', es: 'proyectos_es.html' },
-  contact: { fr: 'contact_fr.html', es: 'contacto_es.html' }
+    accueil: {
+        fr: 'accueil_fr.html',
+        es: 'accueil_es.html',
+        en: 'home_en.html'
+    },
+    competences: {
+        fr: 'competences_fr.html',
+        es: 'competencias_es.html',
+        en: 'skills_en.html'
+    },
+    projets: {
+        fr: 'projets_fr.html',
+        es: 'proyectos_es.html',
+        en: 'projects_en.html'
+    },
+    contact: {
+        fr: 'contact_fr.html',
+        es: 'contacto_es.html',
+        en: 'contact_en.html'
+    }
 };
 
+// Détection de la page et de la langue actuelle
 let currentKey = null;
+let currentLang = null;
 
-// Détecte la page actuelle
 for (const key in pages) {
-  if (Object.values(pages[key]).includes(page)) {
-    currentKey = key;
-    break;
-  }
+    for (const lang in pages[key]) {
+        if (pages[key][lang] === page) {
+            currentKey = key;
+            currentLang = lang;
+        }
+    }
 }
 
-// Met à jour le texte du bouton langue
-langBtn.textContent = savedLang.toUpperCase();
+// Mise à jour du bouton de langue
+langBtn.textContent = currentLang ? currentLang.toUpperCase() : 'FR';
 
-// Redirige automatiquement si la langue ne correspond pas
-if (currentKey && pages[currentKey][savedLang] !== page) {
-  window.location.replace(pages[currentKey][savedLang]);
-}
+// Définition de l'ordre des langues
+const languages = ['fr', 'es', 'en'];
 
-// Change de langue au clic
+// Changement de langue au clic
 langBtn.addEventListener('click', () => {
-  const newLang = savedLang === 'fr' ? 'es' : 'fr';
-  localStorage.setItem('lang', newLang);
 
-  if (currentKey) {
+    if (!currentKey || !currentLang) return;
+
+    // Récupération de la langue suivante
+    const currentIndex = languages.indexOf(currentLang);
+    const nextIndex = (currentIndex + 1) % languages.length;
+    const newLang = languages[nextIndex];
+
+    // Sauvegarde de la langue
+    localStorage.setItem('lang', newLang);
+
+    // Redirection vers la page correspondante
     window.location.href = pages[currentKey][newLang];
-  }
 });
 
-// Synchronisation entre onglets
-window.addEventListener('storage', (e) => {
-  if (e.key === 'lang') {
-    location.reload();
-  }
-});
 </script>
 
 </body>

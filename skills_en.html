@@ -235,10 +235,10 @@ body.dark footer { border-color: #333; }
 <header>
     <h1>Lucas Lara Peyrière</h1>
     <nav>
-        <a href="accueil_fr.html">Home</a>
-        <a href="competences_fr.html" class="active">Skills</a>
-        <a href="projets_fr.html">Projects</a>
-        <a href="contact_fr.html">Contact</a>
+        <a href="home_en.html" class="active">Home</a>
+        <a href="skills_en.html">Skills</a>
+        <a href="projects_en.html">Projects</a>
+        <a href="contact_en.html">Contact</a>
     </nav>
     <div class="header-buttons">
         <button class="theme-toggle">🌙</button>
@@ -273,7 +273,7 @@ body.dark footer { border-color: #333; }
     </div>
 </main>
 
-<footer>© 2025 Lucas Lara Peyrière – Tous droits réservés</footer>
+<footer>© 2025 Lucas Lara Peyrière – All rights reserved</footer>
 
 <script>
 /* ------------------- THEME TOGGLE ------------------- */
@@ -294,7 +294,7 @@ const langBtn = document.querySelector('.lang-toggle');
 const savedLang = localStorage.getItem('lang') || 'fr';
 const page = window.location.pathname.split('/').pop();
 const pages = {
-    accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html', en: 'accueil_en.html' },
+    accueil: { fr: 'accueil_fr.html', es: 'accueil_es.html', en: 'home_en.html' },
     competences: { fr: 'competences_fr.html', es: 'competencias_es.html', en: 'skills_en.html' },
     projets: { fr: 'projets_fr.html', es: 'proyectos_es.html', en: 'projects_en.html' },
     contact: { fr: 'contact_fr.html', es: 'contacto_es.html', en: 'contact_en.html' }
