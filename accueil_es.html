@@ -381,14 +381,14 @@ window.addEventListener('load', () => {
     }, 700);
 });
 
-// ================= LANGUE =================
-
 // ================= GESTION DES LANGUES =================
 
-// Récupération de la page actuelle
+const langBtn = document.querySelector('.lang-toggle');
+
+// Nom du fichier actuel
 const page = window.location.pathname.split('/').pop();
 
-// Correspondance des pages dans les 3 langues
+// Correspondance des pages dans les trois langues
 const pages = {
     accueil: {
         fr: 'accueil_fr.html',
@@ -421,33 +421,30 @@ for (const key in pages) {
         if (pages[key][lang] === page) {
             currentKey = key;
             currentLang = lang;
+            break;
         }
     }
+    if (currentKey) break;
 }
 
-// Mise à jour du bouton de langue
-langBtn.textContent = currentLang ? currentLang.toUpperCase() : 'FR';
+// Affichage de la langue actuelle
+if (currentLang) {
+    langBtn.textContent = currentLang.toUpperCase();
+}
 
-// Définition de l'ordre des langues
+// Ordre de changement des langues
 const languages = ['fr', 'es', 'en'];
 
 // Changement de langue au clic
 langBtn.addEventListener('click', () => {
-
     if (!currentKey || !currentLang) return;
 
-    // Récupération de la langue suivante
     const currentIndex = languages.indexOf(currentLang);
-    const nextIndex = (currentIndex + 1) % languages.length;
-    const newLang = languages[nextIndex];
+    const nextLang = languages[(currentIndex + 1) % languages.length];
 
-    // Sauvegarde de la langue
-    localStorage.setItem('lang', newLang);
-
-    // Redirection vers la page correspondante
-    window.location.href = pages[currentKey][newLang];
+    localStorage.setItem('lang', nextLang);
+    window.location.href = pages[currentKey][nextLang];
 });
-
 </script>
 
 </body>
